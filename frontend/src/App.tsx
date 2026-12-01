@@ -1,5 +1,5 @@
-import { lazy, Suspense } from 'react'
-import { Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom'
+import { lazy, Suspense, useEffect } from 'react'
+import { Navigate, Route, Routes, useLocation, useNavigationType, useParams } from 'react-router-dom'
 import ProtectedRoute, { RequireAdminModule } from './components/ProtectedRoute'
 import PageMeta from './components/PageMeta'
 import PublicLayout from './components/PublicLayout'
@@ -39,6 +39,7 @@ const ResetPasswordPage = lazy(() => import('./pages/auth/ResetPassword'))
 function App() {
   return (
     <ToastProvider>
+    <ScrollToTop />
     <Suspense fallback={<RouteFallback />}>
     <Routes>
 
@@ -128,6 +129,26 @@ function App() {
     </Suspense>
     </ToastProvider>
   )
+}
+
+/** Put newly opened routes at the top while leaving browser-back restoration alone. */
+function ScrollToTop() {
+  const { pathname, hash } = useLocation()
+  const navigationType = useNavigationType()
+
+  useEffect(() => {
+    if (hash) {
+      const target = document.getElementById(decodeURIComponent(hash.slice(1)))
+      if (target) {
+        target.scrollIntoView()
+        return
+      }
+    }
+
+    if (navigationType !== 'POP') window.scrollTo(0, 0)
+  }, [pathname, hash, navigationType])
+
+  return null
 }
 
 /** Shown while a split-out route's code loads; public routes never suspend. */

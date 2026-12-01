@@ -12,8 +12,8 @@ const footerGroups = [
     links: [
       { label: 'X / Twitter', href: 'https://x.com/DavaoDefi', external: true },
       { label: 'Facebook', href: 'https://www.facebook.com/davaodeficommunity', external: true },
-      { label: 'Discord', href: 'https://discord.gg/RU8uWSCCgJ', external: true },
-      { label: 'Telegram', href: 'https://t.me/+2RQqhbV9-j03ZTg1', external: true },
+      { label: 'Discord', href: 'https://discord.gg/CmgutBDkJ', external: true },
+      { label: 'Telegram', href: 'https://t.me/+elmsXsNe1B9jMmY1', external: true },
     ],
   },
 ]

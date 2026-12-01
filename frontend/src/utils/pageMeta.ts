@@ -13,7 +13,7 @@
 
 export const SITE_URL = 'https://davaodeficommunity.com'
 export const SITE_NAME = 'Davao DeFi Community'
-export const HOME_TITLE = 'Davao DeFi Community — Web3 Community in Davao, Philippines'
+export const HOME_TITLE = SITE_NAME
 export const DEFAULT_DESCRIPTION =
   'Davao DeFi Community is a Web3 and DeFi community in Davao City, Mindanao. Join meetups, workshops, and build sessions with local builders and creators.'
 export const DEFAULT_IMAGE = `${SITE_URL}/og-image.jpg`

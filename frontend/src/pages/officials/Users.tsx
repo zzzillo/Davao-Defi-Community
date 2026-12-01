@@ -440,7 +440,6 @@ export default function Users() {
       } else {
         const updated = await revokeAdminInvitation(pendingAction.invitation.id, { token })
         updateInvitationItems((current) => current.map((invitation) => invitation.id === updated.id ? updated : invitation))
-        setInvitationFilter('all')
         setInvitationOffset(0)
         reload()
         showToast('success', 'Invitation revoked')
@@ -499,13 +498,11 @@ export default function Users() {
       setInviteContributions('')
       setInviteKey(null)
       setInviteOpen(false)
-      setInvitationFilter('all')
       setInvitationOffset(0)
       reload()
     } catch (caught) {
       showToast('error', errorMessage(caught))
       if (caught instanceof ApiError && caught.status === 502) {
-        setInvitationFilter('all')
         setInvitationOffset(0)
         reload()
       }
@@ -523,14 +520,12 @@ export default function Users() {
       if (!token) throw new Error('Your session has expired. Sign in again to continue.')
       const updated = await retryAdminInvitation(invitation.id, { token })
       updateInvitationItems((current) => current.map((item) => item.id === updated.id ? updated : item))
-      setInvitationFilter('all')
       setInvitationOffset(0)
       reload()
       showToast('success', `Invitation status: ${updated.status}`)
     } catch (caught) {
       showToast('error', errorMessage(caught))
       if (caught instanceof ApiError && caught.status === 502) {
-        setInvitationFilter('all')
         setInvitationOffset(0)
       }
       reload()
