@@ -49,7 +49,7 @@ export default function PublicPartners() {
       ) : (
         // No onEdit or onDelete, so the cards render with no action buttons at
         // all rather than buttons a visitor cannot use.
-        <PartnerGrid partners={partners} />
+        <PartnerGrid partners={partners} compact />
       )}
 
       <PaginationControls currentPage={page} total={total} pageSize={PAGE_SIZE} onPageChange={setPage} />

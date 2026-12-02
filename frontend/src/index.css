@@ -133,6 +133,13 @@ body {
   }
 }
 
+/* Public directory cards and covers use square corners. */
+.public-content .content-card,
+.public-content .content-card > a,
+.public-content .content-card .public-image-frame {
+  border-radius: 0;
+}
+
 .public-content .public-image-frame img {
   transition: transform 500ms ease-out;
 }

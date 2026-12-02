@@ -30,7 +30,7 @@ type BlogCardProps = {
  */
 export default function BlogCard({ blog, to, showStatus = false, wholeCardLink = false, compactTopSpacing = false }: BlogCardProps) {
   return (
-    <article className={`public-image-hover group relative border-b border-outline ${compactTopSpacing ? 'pb-8 pt-0 sm:py-8' : 'py-8'} last:border-b-0`}>
+    <article className={`content-card public-image-hover group relative border-b border-outline ${compactTopSpacing ? 'pb-8 pt-0 sm:py-8' : 'py-8'} last:border-b-0`}>
       {wholeCardLink && (
         <Link
           to={to}

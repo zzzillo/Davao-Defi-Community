@@ -9,6 +9,8 @@ type PartnerGridProps = {
   onDelete?: (partner: PartnerResponse) => void
   /** Officials only. Saves a reordered sequence of the currently visible cards. */
   onReorder?: (partners: PartnerResponse[]) => Promise<void>
+  /** Public directory uses tighter spacing than the officials' workspace. */
+  compact?: boolean
 }
 
 /**
@@ -22,7 +24,7 @@ type PartnerGridProps = {
  * Two columns on a phone rather than one. Logos are square and small; a single
  * column would make each one enormous and the wall endless.
  */
-export default function PartnerGrid({ partners, onEdit, onDelete, onReorder }: PartnerGridProps) {
+export default function PartnerGrid({ partners, onEdit, onDelete, onReorder, compact = false }: PartnerGridProps) {
   const [displayPartners, setDisplayPartners] = useState(partners)
   const [draggedId, setDraggedId] = useState<string | null>(null)
 
@@ -48,7 +50,7 @@ export default function PartnerGrid({ partners, onEdit, onDelete, onReorder }: P
   }
 
   return (
-    <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 xl:grid-cols-4">
+    <div className={`grid grid-cols-2 ${compact ? 'gap-3' : 'gap-5'} sm:grid-cols-3 xl:grid-cols-4`}>
       {displayPartners.map((partner) => (
         <div
           key={partner.id}

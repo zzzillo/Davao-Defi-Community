@@ -10,7 +10,7 @@ export default function Card({ children, className = '', hover = false }: CardPr
   return (
     <div
       className={[
-        'rounded-xl border border-outline bg-surface-lowest',
+        'content-card rounded-xl border border-outline bg-surface-lowest',
         hover ? 'transition-shadow hover:shadow-float' : '',
         className,
       ].join(' ')}

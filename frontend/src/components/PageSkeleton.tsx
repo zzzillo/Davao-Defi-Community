@@ -32,7 +32,7 @@ export function SkeletonGrid({
   return (
     <SkeletonStatus label={label} className={`grid ${columns} gap-5 ${className}`}>
       {items.map((item) => (
-        <div key={item} aria-hidden="true" className="overflow-hidden rounded-xl border border-outline bg-surface-lowest">
+        <div key={item} aria-hidden="true" className="content-card overflow-hidden rounded-xl border border-outline bg-surface-lowest">
           <SkeletonBlock className={kind === 'contributor' ? 'aspect-square rounded-none' : kind === 'partner' ? 'aspect-[4/3] rounded-none' : 'aspect-[4/3] rounded-none'} />
           <div className="flex flex-col gap-3 p-4 sm:p-5">
             <SkeletonBlock className="h-5 w-3/4" />
@@ -66,8 +66,8 @@ export function SkeletonArticleRows({ label, count = 4, className = '' }: { labe
   return (
     <SkeletonStatus label={label} className={`flex flex-col ${className}`}>
       {Array.from({ length: count }, (_, index) => (
-        <article key={index} aria-hidden="true" className="grid gap-4 border-b border-outline py-5 sm:grid-cols-[minmax(0,220px)_1fr] sm:gap-6">
-          <SkeletonBlock className="aspect-[4/3] w-full" />
+        <article key={index} aria-hidden="true" className="content-card grid gap-4 border-b border-outline py-5 sm:grid-cols-[minmax(0,220px)_1fr] sm:gap-6">
+          <SkeletonBlock className="public-image-frame aspect-[4/3] w-full" />
           <div className="flex flex-col items-start gap-3 py-1 sm:py-2">
             <SkeletonBlock className="h-3 w-28" />
             <SkeletonBlock className="h-6 w-4/5" />
