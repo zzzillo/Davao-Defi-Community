@@ -34,7 +34,7 @@ svix==1.99.1
 # Images are decoded and re-encoded before they reach object storage.
 Pillow==13.0.0
 # S3-compatible client for Cloudflare R2. Uploads use the low-level S3 API.
-boto3==1.43.126
+boto3==1.44.19
 
 # --- content safety ---
 # Strips dangerous markup from officials' rich-text bodies before they are
