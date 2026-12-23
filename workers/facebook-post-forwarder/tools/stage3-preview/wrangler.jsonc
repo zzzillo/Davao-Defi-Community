@@ -1,0 +1,15 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "ddc-facebook-forwarder",
+  "account_id": "d1e0c7d164ec23ddd140692aa7e3ea34",
+  "main": "./worker.ts",
+  "compatibility_date": "2026-12-02",
+  "workers_dev": true,
+  "preview_urls": false,
+  "keep_vars": true,
+  "vars": {
+    "FACEBOOK_PAGE_ID": "104847879058768",
+    "AI_HEADLINES_ENABLED": "true",
+    "GEMINI_FREE_TIER_VERIFIED": "true"
+  }
+}

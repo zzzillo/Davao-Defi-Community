@@ -1,0 +1,12 @@
+# Replace placeholders in the ignored .dev.vars file. Never commit real values.
+FACEBOOK_PAGE_ID=replace-with-numeric-page-id
+META_APP_SECRET=replace-with-meta-app-secret
+META_VERIFY_TOKEN=replace-with-meta-verify-token
+META_PAGE_ACCESS_TOKEN=replace-with-page-access-token
+DELIVERY_ENABLED=false
+DELIVERY_MODE=test
+TEST_POST_IDS=
+DISCORD_WEBHOOK_URL=replace-with-discord-webhook-url
+AI_HEADLINES_ENABLED=false
+GEMINI_FREE_TIER_VERIFIED=false
+GEMINI_API_KEY=replace-with-gemini-api-key

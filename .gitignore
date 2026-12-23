@@ -6,6 +6,12 @@ dist/
 dist-ssr/
 build/
 
+# Local experiments
+experiments/
+
+# Local planning notes
+tasks/
+
 # Environment / secrets
 .env
 .env.*
