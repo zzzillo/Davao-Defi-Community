@@ -1,0 +1,70 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ddc-facebook-forwarder",
+  "account_id": "d1e0c7d164ec23ddd140692aa7e3ea34",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-02",
+  "workers_dev": true,
+  "preview_urls": false,
+  "triggers": {
+    "crons": ["*/5 * * * *"]
+  },
+  "observability": {
+    "enabled": true,
+    "redact_query_string": true,
+    "logs": {
+      "enabled": true,
+      "invocation_logs": false,
+      "persist": true
+    },
+    "traces": {
+      "enabled": false,
+      "persist": false
+    }
+  },
+  "vars": {
+    "FACEBOOK_PAGE_ID": "104847879058768",
+    "DELIVERY_ENABLED": "false",
+    "DELIVERY_MODE": "test",
+    "AI_HEADLINES_ENABLED": "false",
+    "GEMINI_FREE_TIER_VERIFIED": "false"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ddc-facebook-forwarder",
+      "database_id": "7425cfe6-dde2-4a3d-a67a-24fdde214c3c",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "queues": {
+    "producers": [
+      {
+        "binding": "PROCESSING_QUEUE",
+        "queue": "ddc-facebook-forwarder-processing"
+      },
+      {
+        "binding": "FAILED_QUEUE",
+        "queue": "ddc-facebook-forwarder-failed"
+      }
+    ],
+    "consumers": [
+      {
+        "queue": "ddc-facebook-forwarder-processing",
+        "max_batch_size": 1,
+        "max_batch_timeout": 1,
+        "max_concurrency": 1,
+        "max_retries": 10,
+        "retry_delay": 60,
+        "dead_letter_queue": "ddc-facebook-forwarder-failed"
+      },
+      {
+        "queue": "ddc-facebook-forwarder-failed",
+        "max_batch_size": 1,
+        "max_batch_timeout": 1,
+        "max_concurrency": 1,
+        "max_retries": 100
+      }
+    ]
+  }
+}
